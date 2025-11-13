@@ -1,0 +1,147 @@
+================================================================================
+QUICK FIX: Add Pinata API Keys to Fix IPFS Upload Error
+================================================================================
+
+CURRENT ERROR:
+"IPFS not configured. Please configure Pinata API keys in backend .env file"
+
+SOLUTION:
+You need to add two lines to your backend/.env file
+
+================================================================================
+METHOD 1: Use the Interactive Setup Script (EASIEST)
+================================================================================
+
+1. Open a terminal/command prompt
+2. Navigate to the backend folder:
+   cd Backup--main\backend
+
+3. Run the setup script:
+   npm run setup-pinata
+
+4. Follow the prompts:
+   - It will ask for your PINATA_API_KEY
+   - It will ask for your PINATA_SECRET_KEY
+   - Enter your keys (get them from https://pinata.cloud)
+
+5. Restart your server:
+   npm start
+   (or npm run dev)
+
+================================================================================
+METHOD 2: Manual Setup
+================================================================================
+
+STEP 1: Get Your Pinata API Keys
+---------------------------------
+1. Go to: https://pinata.cloud
+2. Sign up for a FREE account (no credit card needed)
+3. After logging in, click "API Keys" in the left sidebar
+4. Click "New Key" button
+5. Give it a name (e.g., "PixelGenesis")
+6. Copy BOTH:
+   - API Key (looks like: abc123def456...)
+   - Secret Key (looks like: xyz789uvw456...)
+
+STEP 2: Edit backend/.env File
+-------------------------------
+1. Open the file: Backup--main\backend\.env
+2. Add these two lines at the end:
+
+PINATA_API_KEY=your_actual_api_key_here
+PINATA_SECRET_KEY=your_actual_secret_key_here
+
+IMPORTANT:
+- Replace "your_actual_api_key_here" with your real API key
+- Replace "your_actual_secret_key_here" with your real Secret key
+- NO spaces around the = sign
+- NO quotes around the values
+- Variable names must be exactly: PINATA_API_KEY and PINATA_SECRET_KEY
+
+Example (with fake keys):
+PINATA_API_KEY=abc123def456ghi789jkl012mno345pqr678
+PINATA_SECRET_KEY=xyz789uvw456rst123opq678def012ghi345
+
+STEP 3: Verify Configuration
+----------------------------
+Run this command in the backend folder:
+npm run check-env
+
+You should see:
+✅ PINATA_API_KEY: abcd...xyz
+✅ PINATA_SECRET_KEY: wxyz...abcd
+✅ All required variables are configured!
+
+STEP 4: Restart Your Server
+----------------------------
+1. Stop your server (press Ctrl+C)
+2. Start it again:
+   npm start
+   (or npm run dev)
+
+3. Look for this message in the console:
+   ✅ Pinata API keys configured
+
+STEP 5: Test Upload
+-------------------
+Try uploading a file. It should work now!
+
+================================================================================
+COMMON MISTAKES TO AVOID
+================================================================================
+
+❌ WRONG - Typo in variable name:
+   PINACA_API_KEY=...          (PINACA instead of PINATA)
+   PINATA_KEY=...              (missing _API_)
+   PINATA_SECRET=...           (missing _KEY)
+
+✅ CORRECT:
+   PINATA_API_KEY=...
+   PINATA_SECRET_KEY=...
+
+❌ WRONG - Format issues:
+   PINATA_API_KEY = "abc123"   (spaces and quotes)
+   PINATA_API_KEY="abc123"    (quotes not needed)
+
+✅ CORRECT:
+   PINATA_API_KEY=abc123       (no spaces, no quotes)
+
+❌ WRONG - Placeholder values:
+   PINATA_API_KEY=your_pinata_api_key_here
+
+✅ CORRECT:
+   PINATA_API_KEY=abc123def456ghi789... (your actual key)
+
+================================================================================
+VERIFICATION
+================================================================================
+
+After setup, check:
+1. Run: npm run check-env
+   Should show: ✅ All required variables are configured!
+
+2. Start server and look for:
+   ✅ Pinata API keys configured
+
+3. Try uploading a file - should work without errors
+
+================================================================================
+STILL HAVING ISSUES?
+================================================================================
+
+1. Make sure .env file is in: Backup--main\backend\.env
+   (same folder as server.js)
+
+2. Verify your API keys at https://pinata.cloud
+   - Make sure they're still active
+   - Create new keys if needed
+
+3. Check for typos in variable names
+   - Must be exactly: PINATA_API_KEY (not PINACA)
+
+4. Make sure you RESTARTED the server after updating .env
+
+5. Check server console for error messages
+
+================================================================================
+
